@@ -1,0 +1,25 @@
+# Docker Compose file for the Python + Docker learning scaffold.
+#
+# Usage:
+#   docker compose up --build        # build and run the web app
+#   docker compose run --rm tests    # run the pytest suite in a container
+
+services:
+  # The web application service.
+  web:
+    build: .
+    image: test-docker-app
+    ports:
+      # Map host port 8000 to container port 8000.
+      - "8000:8000"
+
+  # A convenience service for running the test suite in a container.
+  # It reuses the same image and overrides the default command.
+  tests:
+    build: .
+    image: test-docker-app
+    command: ["python", "-m", "pytest", "-v"]
+    profiles:
+      # Kept out of the default `up` run; invoke explicitly with:
+      #   docker compose run --rm tests
+      - test
